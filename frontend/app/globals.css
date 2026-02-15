@@ -1,0 +1,665 @@
+:root {
+  --bg-top: #eaf1ff;
+  --bg-bottom: #d6e4ff;
+  --ink: #1a1f36;
+  --muted: #5b6682;
+  --glass: rgba(255, 255, 255, 0.56);
+  --glass-strong: rgba(255, 255, 255, 0.82);
+  --line: rgba(255, 255, 255, 0.72);
+  --accent: #007aff;
+  --accent-soft: #5ac8fa;
+  --accent-rgb: 0, 122, 255;
+  --danger: #ff3b30;
+  --ok: #34c759;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  background:
+    radial-gradient(1200px 600px at -10% -20%, rgba(255, 255, 255, 0.92), transparent 58%),
+    radial-gradient(1000px 500px at 95% -10%, rgba(145, 194, 255, 0.5), transparent 62%),
+    radial-gradient(900px 420px at 50% 110%, rgba(190, 223, 255, 0.6), transparent 68%),
+    linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 74px 14px 44px;
+}
+
+.title {
+  font-size: clamp(30px, 4vw, 54px);
+  line-height: 1.03;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  backdrop-filter: blur(24px) saturate(165%);
+  box-shadow:
+    0 24px 50px rgba(24, 42, 76, 0.16),
+    0 3px 8px rgba(24, 42, 76, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.panel {
+  padding: 16px;
+}
+
+.stack {
+  display: grid;
+  gap: 14px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 14px;
+}
+
+.item-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+}
+
+button,
+.button {
+  border: 0;
+  border-radius: 14px;
+  padding: 11px 14px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  background: linear-gradient(180deg, var(--accent-soft), var(--accent));
+  color: white;
+  box-shadow: 0 8px 20px rgba(0, 122, 255, 0.32);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+button.secondary,
+.button.secondary {
+  background: var(--glass-strong);
+  color: var(--ink);
+  box-shadow: none;
+  border: 1px solid rgba(200, 214, 245, 0.9);
+}
+
+button.ghost {
+  background: transparent;
+  box-shadow: none;
+  color: var(--muted);
+  border: 0;
+  padding: 8px 0;
+  font-weight: 500;
+}
+
+button.danger {
+  background: linear-gradient(180deg, #ff7b74, var(--danger));
+  box-shadow: 0 8px 20px rgba(255, 59, 48, 0.3);
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  border: 1px solid rgba(190, 206, 240, 0.95);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.92);
+  font: inherit;
+}
+
+label {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 8px;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.progress {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(150, 177, 225, 0.35);
+  overflow: hidden;
+}
+
+.progress > div {
+  height: 100%;
+  background: linear-gradient(90deg, #4cd964, #34c759);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(209, 222, 245, 0.9);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.error {
+  color: #8a1f17;
+  background: rgba(255, 214, 211, 0.7);
+  border: 1px solid rgba(255, 188, 183, 0.9);
+  border-radius: 12px;
+  padding: 8px 10px;
+}
+
+.global-nav-wrap {
+  position: fixed;
+  z-index: 100;
+  left: 0;
+  right: 0;
+  top: 0;
+  background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.55), rgba(var(--accent-rgb), 0.15) 68%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.global-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  color: rgba(248, 251, 255, 0.96);
+}
+
+.profile-link {
+  border-radius: 999px;
+  padding: 8px 14px;
+}
+
+.profile-icon-btn {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-user {
+  font-weight: 600;
+  margin-right: 2px;
+  color: rgba(245, 250, 255, 0.96);
+}
+
+.nav-tabs-desktop {
+  margin-right: 8px;
+}
+
+.nav-pill {
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.nav-pill.active {
+  background: rgba(var(--accent-rgb), 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  color: white;
+}
+
+.sidebar-list-btn {
+  width: 100%;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+  background: rgba(var(--accent-rgb), 0.12);
+  border: 1px solid rgba(var(--accent-rgb), 0.24);
+  box-shadow: none;
+  color: rgba(16, 26, 48, 0.95);
+}
+
+.sidebar-list-btn.is-active {
+  background: rgba(var(--accent-rgb), 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.44);
+  color: white;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.app-main {
+  padding-bottom: 120px;
+}
+
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 14px;
+  z-index: 120;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.bottom-nav-inner {
+  width: min(96vw, 520px);
+  padding: 7px 8px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(24px) saturate(165%);
+  box-shadow:
+    0 18px 34px rgba(23, 42, 80, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  pointer-events: auto;
+}
+
+.bottom-nav-inner-3 {
+  grid-template-columns: 1fr 76px 1fr;
+}
+
+.bottom-nav-inner-4 {
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+}
+
+.bottom-nav-inner button {
+  border-radius: 18px;
+  padding: 7px 6px;
+}
+
+.tab-btn {
+  background: transparent;
+  color: rgba(20, 30, 52, 0.85);
+  box-shadow: none;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  line-height: 1.05;
+  min-height: 62px;
+  position: relative;
+  overflow: hidden;
+}
+
+.tab-btn span {
+  font-size: 8px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.tab-btn small {
+  font-size: 10px;
+  opacity: 0.72;
+  margin-top: 2px;
+}
+
+.tab-btn.active {
+  background:
+    radial-gradient(circle at 24% 18%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.65) 28%, rgba(var(--accent-rgb), 0.08) 56%),
+    linear-gradient(180deg, rgba(var(--accent-rgb), 0.17), rgba(var(--accent-rgb), 0.24));
+  color: rgba(14, 28, 54, 0.95);
+  border: 1px solid rgba(var(--accent-rgb), 0.25);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    0 6px 18px rgba(var(--accent-rgb), 0.24);
+}
+
+.tab-btn.active::before {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 8%;
+  height: 62%;
+  border-radius: 999px;
+  background: radial-gradient(circle at 25% 30%, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.36) 44%, rgba(var(--accent-rgb), 0.12) 100%);
+  filter: blur(3px);
+  pointer-events: none;
+}
+
+.tab-btn-plus {
+  z-index: 1;
+}
+
+.tab-icon {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1px;
+}
+
+.tab-icon svg {
+  width: 30px;
+  height: 30px;
+}
+
+.tab-icon-plus {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--accent-rgb), 0.28);
+  background:
+    radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.66) 34%, rgba(var(--accent-rgb), 0.14) 74%),
+    linear-gradient(180deg, rgba(var(--accent-rgb), 0.2), rgba(var(--accent-rgb), 0.28));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 8px 16px rgba(var(--accent-rgb), 0.22);
+  margin-bottom: 2px;
+}
+
+.list-end-spacer {
+  height: calc(100vh - 180px);
+}
+
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-label-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.desktop-tab-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.side-tab-btn {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.side-tab-btn.is-active {
+  background: rgba(var(--accent-rgb), 0.68);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.46);
+}
+
+.gift-card {
+  display: grid;
+  grid-template-columns: 25% 1fr;
+  gap: 10px;
+  min-height: 106px;
+  align-items: stretch;
+}
+
+.gift-card-thumb {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(209, 222, 245, 0.85);
+  min-height: 86px;
+  height: 100%;
+}
+
+.gift-card-empty {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.18), rgba(var(--accent-rgb), 0.05));
+}
+
+.gift-card-price {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 7px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(210, 220, 244, 0.9);
+}
+
+.gift-card-content {
+  min-width: 0;
+  display: grid;
+  align-content: space-between;
+  position: relative;
+  padding-right: 42px;
+}
+
+.gift-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.gift-card-title {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.2;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.gift-card-title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.gift-card-title-link:hover .gift-card-title {
+  text-decoration: underline;
+}
+
+.gift-card-link {
+  display: block;
+}
+
+.gift-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.gift-card-actions {
+  position: absolute;
+  right: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gift-card-actions .icon-btn {
+  background: rgba(15, 23, 42, 0.45);
+  color: #f5f9ff;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  backdrop-filter: blur(8px);
+}
+
+.gift-card-editor {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(210, 222, 244, 0.85);
+}
+
+details > summary {
+  cursor: pointer;
+  font-weight: 700;
+  list-style: none;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (max-width: 820px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .container {
+    padding: 36px 10px 18px;
+  }
+
+  .bottom-nav {
+    bottom: 10px;
+  }
+
+  .bottom-nav-inner {
+    width: calc(100vw - 12px);
+  }
+
+  .global-nav {
+    padding-top: 2px;
+    padding-bottom: 2px;
+  }
+
+  .brand {
+    font-size: 18px;
+  }
+
+  .nav-tabs-desktop {
+    display: none;
+  }
+
+  .gift-card {
+    grid-template-columns: 24% 1fr;
+    min-height: 98px;
+    padding: 10px;
+  }
+
+  .gift-card-thumb {
+    min-height: 78px;
+    max-height: 78px;
+    height: 78px;
+  }
+
+  .gift-card-title {
+    font-size: 14px;
+  }
+
+  .gift-card-content {
+    padding-right: 40px;
+  }
+
+  .gift-card.is-editing .gift-card-thumb {
+    min-height: 78px;
+    max-height: 78px;
+    height: 78px;
+  }
+
+  .gift-card-foot .chip {
+    font-size: 10px;
+    padding: 4px 8px;
+  }
+
+  .tab-icon-plus {
+    width: auto;
+    height: auto;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    margin-bottom: 0;
+  }
+}
+
+@media (min-width: 821px) {
+  .bottom-nav {
+    display: none;
+  }
+
+  .gift-card {
+    display: block;
+    min-height: 0;
+    position: relative;
+  }
+
+  .gift-card-thumb {
+    min-height: 152px;
+    height: 152px;
+    border-radius: 14px;
+    margin-bottom: 10px;
+  }
+
+  .gift-card-content {
+    display: block;
+    padding-right: 0;
+  }
+
+  .gift-card-head {
+    display: block;
+  }
+
+  .gift-card-title {
+    margin: 0 0 6px;
+  }
+
+  .gift-card-foot {
+    justify-content: flex-start;
+    margin-top: 8px;
+  }
+
+  .gift-card-actions {
+    position: absolute;
+    right: 14px;
+    top: 14px;
+    z-index: 2;
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .gift-card-editor {
+    margin-top: 12px;
+  }
+}
