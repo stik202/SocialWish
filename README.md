@@ -14,17 +14,6 @@
 - Realtime: WebSocket-каналы по публичному слагу вишлиста
 - Инфраструктура: Docker Compose
 
-## Быстрый старт (локально)
-1. Убедитесь, что установлен Docker Desktop.
-2. Запустите:
-```bash
-docker compose up --build
-```
-3. Откройте:
-- Frontend: `http://localhost:3000`
-- Backend API: `http://localhost:8000`
-- Healthcheck: `http://localhost:8000/health`
-
 ## Структура
 - `frontend` - Next.js интерфейс
 - `backend` - FastAPI API + бизнес-логика
@@ -68,26 +57,5 @@ Backend парсит URL и пытается подтянуть:
 При любом действии (создание/редактирование товара, резерв, вклад, архив) backend шлет событие в WebSocket-канал вишлиста.
 Клиенты автоматически подгружают актуальное состояние.
 
-## Как деплоить
-### Вариант A (один VPS, Docker)
-1. Скопировать репозиторий на сервер.
-2. Настроить переменные окружения:
-   - `backend/.env` (секреты JWT, URL БД)
-   - `frontend/.env.local` (`NEXT_PUBLIC_API_BASE_URL`)
-3. Запустить:
-```bash
-docker compose up -d --build
-```
-4. Пробросить домены через Nginx/Caddy (HTTPS обязательно).
 
-### Вариант B (раздельно)
-- Frontend: Vercel
-- Backend + Postgres: Railway/Render/Fly.io
-- На frontend указать публичный URL backend.
-
-## Что можно добавить дальше
-- OAuth (Google/GitHub)
-- Email-уведомления при новых резервах/взносах
-- История операций и журнал действий
-- Фоновый парсинг цен с повторными попытками
 # SocialWish
